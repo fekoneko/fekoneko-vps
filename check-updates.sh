@@ -28,8 +28,8 @@ semvers_with_latest_segment() {
         segment="$(cut "${cut_args[@]}" -d'.' -f"$segment_index" <<< "$semver")" || return 1
         segment="${segment%%-*}"
         [[ -z $segment ]] && continue
-        if [[ -z $latest_segment ]] || (( segment > latest_segment )); then
-            latest_segment=$(( segment )) || return 1
+        if [[ -z $latest_segment ]] || (( 10#$segment > 10#$latest_segment )); then
+            latest_segment=$(( 10#$segment )) || return 1
         fi
     done
 
@@ -39,7 +39,7 @@ semvers_with_latest_segment() {
         segment="$(cut "${cut_args[@]}" -d'.' -f"$segment_index" <<< "$semver")" || return 1
         segment="${segment%%-*}"
         [[ -z $segment ]] && continue
-        if (( segment == latest_segment )); then
+        if (( 10#$segment == 10#$latest_segment )); then
             echo "$semver"
         fi
     done <<< "$semvers"

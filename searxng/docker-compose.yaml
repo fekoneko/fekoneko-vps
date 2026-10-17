@@ -1,6 +1,6 @@
 services:
   searxng:
-    image: searxng/searxng:2026.3.3-b5c1c2804
+    image: searxng/searxng:2026.10.17-2a6fc07be
     container_name: searxng
     restart: unless-stopped
     env_file:

@@ -1,6 +1,6 @@
 services:
   wireguard:
-    image: ghcr.io/wg-easy/wg-easy:15.2.2
+    image: ghcr.io/wg-easy/wg-easy:15.4.0
     container_name: wireguard
     restart: unless-stopped
     env_file:

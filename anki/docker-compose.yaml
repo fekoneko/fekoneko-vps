@@ -1,6 +1,6 @@
 services:
   anki:
-    image: jeankhawand/anki-sync-server:25.07
+    image: jeankhawand/anki-sync-server:26.08
     container_name: anki
     restart: unless-stopped
     env_file:

@@ -1,6 +1,6 @@
 services:
   nextcloud:
-    image: nextcloud:33.0.0-apache
+    image: nextcloud:35.0.2-apache
     container_name: nextcloud
     restart: unless-stopped
     env_file:
