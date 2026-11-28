@@ -89,6 +89,12 @@ run() {
         | print_tag 'drawpile (drawpile/drawpile-srv)' \
         || exit 1
 
+    # girici
+    fetch_tags_dockerhub 'halitsever' 'girici-web-proxy' \
+        | grep '^[0-9.]*$' \
+        | print_tag 'girici (halitsever/girici-web-proxy)' \
+        || exit 1
+
     # nextcloud
     fetch_tags_dockerhub 'library' 'nextcloud' \
         | grep '^[0-9.]*-apache$' \

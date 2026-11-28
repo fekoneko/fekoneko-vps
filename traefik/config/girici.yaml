@@ -1,0 +1,17 @@
+http:
+  routers:
+    girici:
+      entryPoints: web-secure
+      rule: Host(`girici.{{env "MAIN_DOMAIN_NAME"}}`) || Host(`www.girici.{{env "MAIN_DOMAIN_NAME"}}`)
+      service: girici
+      middlewares: www-redirect@file
+      tls:
+        certresolver: letsencrypt
+        domains:
+          - main: girici.{{env "MAIN_DOMAIN_NAME"}}
+            sans: www.girici.{{env "MAIN_DOMAIN_NAME"}}
+  services:
+    girici:
+      loadBalancer:
+        servers:
+          - url: http://172.20.0.13:3000/

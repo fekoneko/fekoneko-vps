@@ -1,0 +1,17 @@
+services:
+  girici:
+    image: halitsever/girici-web-proxy:2.17.1
+    container_name: girici
+    restart: unless-stopped
+    environment:
+      - GIRICI_TRUST_PROXY=1
+    volumes:
+      - ./data:/data
+    networks:
+      traefik:
+        ipv4_address: 172.20.0.13
+
+networks:
+  traefik:
+    name: traefik
+    external: true

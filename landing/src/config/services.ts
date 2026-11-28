@@ -73,6 +73,17 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    title: "Girici",
+    names: ["girici"],
+    addresses: [
+      {
+        address: `https://girici.${DOMAIN}`,
+        browserAccessible: true,
+        description: "Web UI",
+      },
+    ],
+  },
+  {
     title: "Nextcloud",
     names: ["nextcloud"],
     addresses: [
@@ -102,6 +113,17 @@ export const SERVICES: Service[] = [
         address: `https://videoroom.${DOMAIN}`,
         browserAccessible: true,
         description: "Web UI",
+      },
+    ],
+  },
+  {
+    title: "Landing page",
+    names: ["landing"],
+    addresses: [
+      {
+        address: `https://${DOMAIN}`,
+        browserAccessible: true,
+        description: "This page",
       },
     ],
   },
