@@ -30,6 +30,7 @@ services:
     networks:
       traefik:
         ipv4_address: 172.20.0.4
+        ipv6_address: fd5d:3a94:5ac8:1ffd::4
 
 networks:
   traefik:

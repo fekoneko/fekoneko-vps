@@ -31,4 +31,10 @@ services:
 networks:
   traefik:
     name: traefik
-    external: true
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/24
+        - subnet: fd5d:3a94:5ac8:1ffd::/64

@@ -29,22 +29,12 @@ wstunnel client -L 'udp://51820:172.20.0.4:51820?timeout_sec=0' wss://wstunnel.$
 # This will allow to connect directly using IP address
 # Preferrable when DNS is done througn WireGuard as well
 wstunnel client \
-  --local-to-remote udp://51820:172.20.0.4:51820?timeout_sec=0 \
-  --tls-verify-certificate \
-  --tls-sni-override wstunnel.$DOMAIN \
-  --http-headers Host:wstunnel.$DOMAIN \
-  wss://$IPV4:443
+    --local-to-remote udp://51820:172.20.0.4:51820?timeout_sec=0 \
+    --tls-verify-certificate \
+    --tls-sni-override wstunnel.$DOMAIN \
+    --http-headers Host:wstunnel.$DOMAIN \
+    wss://$IPV4:443
 ```
 
 - [Drawpile](https://github.com/drawpile/Drawpile) server - `wss://drawpile.$DOMAIN` | `drawpile.$DOMAIN:27750/tcp`
 - [Anki](https://github.com/ankitects/anki) sync server - `https://anki.$DOMAIN`
-
-## Before composing containers
-
-- Create the Docker network with the following command:
-
-```shell
-docker network create --driver=bridge --subnet=172.20.0.0/16 traefik
-```
-
-- Create `.env` files in each container's directory. Use `.env.example` as a reference.
