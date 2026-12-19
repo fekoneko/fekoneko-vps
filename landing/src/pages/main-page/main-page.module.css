@@ -17,8 +17,13 @@
       border: 1.5px solid var(--color-border-primary);
       border-radius: 0.5rem;
 
-      &:has(.serviceContainer[aria-disabled="true"]) {
+      &:has(.serviceContainer[aria-disabled="true"]:not([data-loading="true"])) {
         opacity: 0.5;
+
+        .serviceCardHeader .serviceTitle::after {
+          display: inline;
+          content: " (disabled)";
+        }
       }
 
       .serviceCardHeader {

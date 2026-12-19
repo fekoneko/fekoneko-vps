@@ -18,7 +18,8 @@ export const ServicesSection: FC = () => {
                 <li
                   key={container}
                   className={classes.serviceContainer}
-                  aria-disabled={!runningContainers.includes(container)}
+                  aria-disabled={!runningContainers?.includes(container)}
+                  data-loading={!runningContainers}
                 >
                   {container}
                 </li>

@@ -3,6 +3,8 @@ services:
     build: .
     container_name: landing
     restart: unless-stopped
+    volumes:
+      - /run/docker-ps-prober.sock:/run/docker-ps-prober.sock
     networks:
       traefik:
         ipv4_address: 172.20.0.5

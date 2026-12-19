@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export const useRunningContainers = () => {
   const wsRef = useRef<WebSocket | null>(null);
-  const [runningContainers, setRunningContainers] = useState<string[]>([]);
+  const [runningContainers, setRunningContainers] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();

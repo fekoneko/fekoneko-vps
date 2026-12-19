@@ -2,4 +2,10 @@
 Description=Listen on /run/docker-ps-prober.sock and return running containers
 
 [Service]
-ExecStart=sh -c 'rm -f test.sock && ncat -lkU /run/docker-ps-prober.sock -c "docker ps --format {{.Names}}"'
+Type=simple
+ExecStart=sh -c 'path=/run/docker-ps-prober.sock; rm -f "$path"; { sleep 1; chmod a=rwx "$path"; } & ncat -lkU "$path" -c "docker ps --format {{.Names}}"'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

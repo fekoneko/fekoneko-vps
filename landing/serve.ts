@@ -8,7 +8,7 @@ class DockerPsProber {
   private runningContainers: string[] = [];
   private subscribers = new Set<DockerPsProberSubscriber>();
   private timer: NodeJS.Timeout | null = null;
-  private readonly refreshInterval = 30_000;
+  private readonly refreshInterval = 10_000;
 
   constructor() {
     this.refresh();
@@ -19,8 +19,14 @@ class DockerPsProber {
 
     connection.on("data", (data) => {
       const containers = data.toString().trimEnd().split("\n");
-      this.runningContainers = containers;
-      this.subscribers.forEach((subscriber) => subscriber(containers));
+      
+      if (
+        this.runningContainers.length !== containers.length ||
+        this.runningContainers.some((c, i) => c !== containers[i])
+      ) {
+        this.subscribers.forEach((subscriber) => subscriber(containers));
+        this.runningContainers = containers;
+      }
     });
   }
 
