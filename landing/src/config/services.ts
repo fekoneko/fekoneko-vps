@@ -2,7 +2,7 @@ import { DOMAIN } from "@/config/environment";
 
 export interface Service {
   title: string;
-  names: string[];
+  containers: string[];
   addresses: ServiceAddress[];
 }
 
@@ -15,7 +15,7 @@ export interface ServiceAddress {
 export const SERVICES: Service[] = [
   {
     title: "Wireguard",
-    names: ["wireguard", "wstunnel"],
+    containers: ["wireguard", "wstunnel"],
     addresses: [
       {
         address: `https://wireguard.${DOMAIN}`,
@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Drawpile Server",
-    names: ["drawpile"],
+    containers: ["drawpile"],
     addresses: [
       {
         address: `wss://drawpile.${DOMAIN}`,
@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "SearXNG",
-    names: ["searxng"],
+    containers: ["searxng"],
     addresses: [
       {
         address: `https://searxng.${DOMAIN}`,
@@ -63,7 +63,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Vaultwarden",
-    names: ["vaultwarden"],
+    containers: ["vaultwarden"],
     addresses: [
       {
         address: `https://vaultwarden.${DOMAIN}`,
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Girici",
-    names: ["girici"],
+    containers: ["girici"],
     addresses: [
       {
         address: `https://girici.${DOMAIN}`,
@@ -85,7 +85,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Nextcloud",
-    names: ["nextcloud"],
+    containers: ["nextcloud"],
     addresses: [
       {
         address: `https://nextcloud.${DOMAIN}`,
@@ -96,7 +96,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Anki Sync Server",
-    names: ["anki"],
+    containers: ["anki"],
     addresses: [
       {
         address: `https://anki.${DOMAIN}`,
@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Video Room",
-    names: ["videoroom"],
+    containers: ["videoroom"],
     addresses: [
       {
         address: `https://videoroom.${DOMAIN}`,
@@ -118,7 +118,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Landing page",
-    names: ["landing"],
+    containers: ["landing"],
     addresses: [
       {
         address: `https://${DOMAIN}`,
@@ -129,7 +129,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Traefik Dashboard",
-    names: ["traefik"],
+    containers: ["traefik"],
     addresses: [
       {
         address: `https://traefik.${DOMAIN}`,

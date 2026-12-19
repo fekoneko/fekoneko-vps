@@ -17,6 +17,10 @@
       border: 1.5px solid var(--color-border-primary);
       border-radius: 0.5rem;
 
+      &:has(.serviceContainer[aria-disabled="true"]) {
+        opacity: 0.5;
+      }
+
       .serviceCardHeader {
         display: flex;
         justify-content: space-between;
@@ -29,21 +33,26 @@
           font-weight: bold;
         }
 
-        .serviceNamesList {
+        .serviceContainersList {
           display: flex;
           flex-wrap: wrap;
           gap: 0.75rem;
           margin: 0;
           padding: 0;
 
-          .serviceName {
+          .serviceContainer {
             display: block;
             padding: 0.0625rem 0.625rem 0.125rem 0.625rem;
             font-size: 0.8125rem;
             font-weight: 500;
-            color: var(--color-text-colored);
-            border: 1.5px solid var(--color-border-colored);
+            color: var(--color-text-enabled);
+            border: 1.5px solid var(--color-border-enabled);
             border-radius: 0.625rem;
+
+            &[aria-disabled="true"] {
+              color: var(--color-text-disabled);
+              border: 1.5px solid var(--color-border-disabled);
+            }
           }
         }
       }

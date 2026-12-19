@@ -21,11 +21,13 @@
   --color-text-primary: #cdcdcd;
   --color-text-accent: #ffffff;
   --color-text-secondary: #67676d;
-  --color-text-colored: #7071ba;
+  --color-text-enabled: #7071ba;
+  --color-text-disabled: #67676d;
 
   --color-border-primary: #3e3e47;
   --color-border-secondary: #3c3c40;
-  --color-border-colored: #7071ba;
+  --color-border-enabled: #7071ba;
+  --color-border-disabled: #67676d;
 
   --color-shadow: #00000033;
 
