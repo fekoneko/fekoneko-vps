@@ -19,6 +19,8 @@ All the services are under _Traefik_ reverse-proxy and use their own dedicated D
 
 ### Other:
 
+- [Drawpile](https://github.com/drawpile/Drawpile) server - `wss://drawpile.$DOMAIN` | `drawpile.$DOMAIN:27750/tcp`
+- [Anki](https://github.com/ankitects/anki) sync server - `https://anki.$DOMAIN`
 - [Wireguard VPN](https://github.com/wireguard) - `$DOMAIN:51820/udp`
 - Wireguard VPN through [WebSocket tunnel](https://github.com/erebe/wstunnel):
 
@@ -36,5 +38,15 @@ wstunnel client \
     wss://$IPV4:443
 ```
 
-- [Drawpile](https://github.com/drawpile/Drawpile) server - `wss://drawpile.$DOMAIN` | `drawpile.$DOMAIN:27750/tcp`
-- [Anki](https://github.com/ankitects/anki) sync server - `https://anki.$DOMAIN`
+## Running all services
+
+1. Create `.env` files in service directories that have `.env.example`
+
+2. Enable and start `docker-ps-prober` systemd service
+
+```shell
+sudo cp landing/docker-ps-prober.service /etc/systemd/system/
+sudo systemctl enable --now docker-ps-prober
+```
+
+3. Compose and start `traefik` container first, then `wireguard`, then the rest
